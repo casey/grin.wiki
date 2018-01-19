@@ -68,4 +68,4 @@ Advantages:
 - Avoids external dependencies
 
 Disadvantages:
-- Have to actual implement it
+- Have to actually implement it
