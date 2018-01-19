@@ -40,6 +40,7 @@ Advantages:
 - Payment strings are just domains, so are short and readable
 
 Disadvantages:
+- Certificate authorities are central points of failure that can be corrupt or compromised
 - Payment recipients must register a domain name and ensure the relevant DNS entry is kept up to date
 - Domain name registration often requires users to supply personally identifiable information
 - Re-using the same domain for multiple payments leaks information
