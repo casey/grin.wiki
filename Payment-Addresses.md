@@ -17,6 +17,7 @@ Advantages:
 Disadvantages:
 - Node IP addresses may change or be dynamic, so payee strings may not be valid indefinitely
 
+
 #### Domain, Port, and Pubkey Hash
 
 Bob gives Alice his wallet's domain name, port, and pubkey hash. Alice queries the DNS for Bob's wallet's IP address, initiates the connection, and authenticates the connection using the pubkey hash.
@@ -28,6 +29,7 @@ Disadvantages:
 - Payment recipients must register a domain name and ensure the relevant DNS entry is kept up to date
 - Domain name registration often requires users to supply personally identifiable information
 - Re-using the same domain for multiple payments leaks information
+
 
 #### Doman and TLS
 
@@ -43,6 +45,7 @@ Disadvantages:
 - Re-using the same domain for multiple payments leaks information
 - Obtaining an certificate from a certificate authority can involve additional costs and involves more involved configuration
 
+
 #### Tor hidden services
 
 Bob gives Alice a Tor hidden service address (something like af94md0r0p49rr0a.onion). Alice looks up the hidden services onion service descriptor in onion service directory, a distributed hash table. The descriptor enables Alice to establish a circuit to Bob's node. The connection is authenticated as a Tor hidden service address is a pubkey hash. (Although it is currently an insecure one, see notes below.)
@@ -53,3 +56,16 @@ Advantages:
 Disadvantages:
 - Tor hidden service addresses are a base 32 encoded SHA-1 hash, truncated to 80 bits. SHA-1 is vulnerable to collisions, and even so, 80 bits is not a lot. Fortunately, these issues are fixed in [the next generation of Onion services](https://blog.torproject.org/tors-fall-harvest-next-generation-onion-services).
 - Requires a local Tor node
+
+
+#### Custom Distributed Hash Table
+
+Grin could create a Grin-specific distributed hash table, that all nodes would participate in.
+
+Bob gives Alice a pubkey hash. Alice looks up Bob's IP address and port in the DHT and initiates the connection,  authenticated with the supplied pubkey hash.
+
+Advantages:
+- Avoids external dependencies
+
+Disadvantages:
+- Have to actual implement it
