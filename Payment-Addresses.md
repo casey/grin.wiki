@@ -16,7 +16,7 @@ Advantages:
 
 Disadvantages:
 - Node IP addresses may change or be dynamic, so payee strings may not be valid indefinitely
-
+- Wallets must have open ports
 
 #### Domain, Port, and Pubkey Hash
 
@@ -29,9 +29,9 @@ Disadvantages:
 - Payment recipients must register a domain name and ensure the relevant DNS entry is kept up to date
 - Domain name registration often requires users to supply personally identifiable information
 - Re-using the same domain for multiple payments leaks information
+- Wallets must have open ports
 
-
-#### Doman and TLS
+#### Domain and TLS
 
 Bob gives Alice a domain name only. Alice queries the DNS for Bob's IP address, initiates the connection, and authenticates the connection using TLS.
 
@@ -45,6 +45,7 @@ Disadvantages:
 - Domain name registration often requires users to supply personally identifiable information
 - Re-using the same domain for multiple payments leaks information
 - Obtaining an certificate from a certificate authority can involve additional costs and involves more involved configuration
+- Wallets must have open ports
 
 
 #### Tor hidden services
@@ -53,6 +54,7 @@ Bob gives Alice a Tor hidden service address (something like af94md0r0p49rr0a.on
 
 Advantages:
 - Bob and Alice can transact without knowing each other's IP addresses
+- Handles NAT traversal and does not require an open port
 
 Disadvantages:
 - Tor hidden service addresses are a base 32 encoded SHA-1 hash, truncated to 80 bits. SHA-1 is vulnerable to collisions, and even so, 80 bits is not a lot. Fortunately, these issues are fixed in [the next generation of Onion services](https://blog.torproject.org/tors-fall-harvest-next-generation-onion-services).
@@ -70,3 +72,4 @@ Advantages:
 
 Disadvantages:
 - Have to actually implement it
+- Must deal with NAT traversal or open ports
