@@ -1,14 +1,10 @@
-In a MimbleWimble-based cryptocurrency, transactions are constructed interactively.
+MimbleWimble transactions are constructed interactively.
 
-To make a payment a payee must supply a payer with an "address" containing enough information for their wallets to connect and exchange multiple rounds of communication to construct the desired transaction.
+Thus, a payee must supply enough information for the payer's wallet to connect to the payee's.
 
-Currently, a payee supplies their IP address and port, and the payer's wallet connects to that address and initiate the transaction. This is vulnerable to man-in-the-middle attacks, so a secure scheme will be needed for long-term use.
+This pieces of information, whatever form they take in Grin, although different in detail from traditional cryptocurrency addresses, are similar enough in function that they should probably be referred to as "Grin addresses".
 
-- Payee's firewall must be open
-- IP address reveals network location 
-- can regenerate ids as needed, possibly with new hidden service per payment
-- Wallets must have open ports
-
+Currently, a payee supplies their IP address and port, and the payer's wallet connects to that address and initiate the transaction. This is vulnerable to man-in-the-middle attacks, so a another scheme will be needed for long-term use.
 
 #### ❧ IP Address, Port, and Pubkey Hash
 
@@ -17,11 +13,11 @@ Bob gives Alice his wallet's IP address, port, and his pubkey hash. Alice connec
 The actual string that Bob sends Alice might look like:
 `PUBKEY_HASH@IP_ADDRESS:PORT`
 
-Advantages:
+##### Advantages:
 - Simple
 - No additional configuration
 
-Disadvantages:
+##### Disadvantages:
 - IP addresses may be dynamic, so payee strings may not be valid indefinitely
 
 
@@ -32,10 +28,10 @@ Bob gives Alice his wallet's domain name, port, and pubkey hash. Alice queries t
 The actual string that Bob sends Alice might look like:
 `PUBKEY_HASH@DOMAIN:PORT`
 
-Advantages:
+##### Advantages:
 - Simple
 
-Disadvantages:
+##### Disadvantages:
 - Payment recipients must register a domain name and ensure the relevant entry is kept up to date
 - Domain name registration often requires users to supply personally identifiable information
 
@@ -44,11 +40,11 @@ Disadvantages:
 
 Bob gives Alice a domain name only. Alice queries the DNS for Bob's IP address, initiates the connection, and authenticates the connection using TLS.
 
-Advantages:
+##### Advantages:
 - Simple
 - Payment strings are just domains, so are short and readable
 
-Disadvantages:
+##### Disadvantages:
 - Certificate authorities are central points of failure that can be corrupt or compromised
 - Payment recipients must register a domain name and ensure the relevant DNS entry is kept up to date
 - Domain name registration often requires users to supply personally identifiable information
@@ -59,13 +55,13 @@ Disadvantages:
 
 Bob gives Alice a Tor hidden service address (something like af94md0r0p49rr0a.onion). Alice looks up the hidden services onion service descriptor in onion service directory, a distributed hash table. The descriptor enables Alice to establish a circuit to Bob's node. The connection is authenticated as a Tor hidden service address is a pubkey hash. (Although it is currently an insecure one, see notes below.)
 
-Advantages:
+##### Advantages:
 - Bob and Alice can transact without knowing each other's network location, which increases privacy as well as reduces exploitable attack surface
 - Handles NAT traversal, so no firewall configuration is necessary
 - A new address can be generated for every incoming payment
 - Less "fork surface". Entire cryptocurrencies exist that are just "cryptocurrency X + Tor". Integrating Tor would thus seem to be a nice marketing point, and would prevent such a fork from diluting mindshare
 
-Disadvantages:
+##### Disadvantages:
 - Tor hidden service addresses are a base 32 encoded SHA-1 hash, truncated to 80 bits. SHA-1 is vulnerable to collisions, and even so, 80 bits is not a lot. Fortunately, these issues are fixed in [the next generation of Onion services](https://blog.torproject.org/tors-fall-harvest-next-generation-onion-services).
 - Requires a local Tor node
 
@@ -93,12 +89,12 @@ Bob gives alice pubkey hash, plus a ZeroTier address, something like `fc4d6beb55
 
 The connection can then be authenticated and encrypted using the pubkey hash.
 
-Advantages:
+##### Advantages:
 
 - Handles NAT traversal, so no firewall configuration is necessary
 - A new address can be generated for every incoming payment
 
-Disadvantages:
+##### Disadvantages:
 
 - Free version limited to 100 devices. The next tier up, which allows unlimited devices, is $29.00 per month. 
 - Relies on ZeroTier's planet infrastructure. We could run our own planet, to reduce our dependency on ZeroTier, but that would still be infrastructure we would need to run.
@@ -110,8 +106,8 @@ Grin could create a Grin-specific distributed hash table that all nodes would pa
 
 Bob gives Alice a pubkey hash. Alice looks up Bob's IP address and port in the DHT and initiates the connection,  authenticated with the supplied pubkey hash.
 
-Advantages:
+##### Advantages:
 - Avoids external dependencies
 
-Disadvantages:
+##### Disadvantages:
 - Nontrivial to implement
