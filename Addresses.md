@@ -70,9 +70,9 @@ Bob gives Alice a Tor hidden service address. Alice looks up the hidden service'
 - Tor hidden service addresses are a base 32 encoded SHA-1 hash, truncated to 80 bits. SHA-1 is vulnerable to collisions, and even so, 80 bits is not a lot. Fortunately, these issues are fixed in [the next generation of Onion services](https://blog.torproject.org/tors-fall-harvest-next-generation-onion-services).
 - Requires a local Tor node
 
-Notes on Tor as a dependency:
+##### Notes on Tor as a dependency:
 
-- Tor is written in C, and depends on OpenSSL, zlib, and libevent. It uses the standard configure / make / make install. It can be built statically. Static prebuilts are available for Windows, but not unices.
+- Tor is written in C, and depends on OpenSSL, zlib, and libevent. It uses the standard configure / make / make install. It can be built statically. Static prebuilts are available for Windows, and it is available in every distro's package collection.
 - Tor has limited support for using it as a library. Using it as a library is pretty immature, and we would still want to fork into a separate process, since it might mess up logging / exit the process on failure. The Tor project is happy to accept patches that improve this situation however.
 - Tor doesn't require any special privileges. Grin could create a tempdir with the configuration files that Tor requires and then launch it, using command line options to point it to its configuration.
 - The payee would run a Tor hidden service. This is accomplished by launching a Tor instance, an configuring it to forward incoming requests to a local port.
