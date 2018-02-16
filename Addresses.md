@@ -79,6 +79,27 @@ Notes on Tor as a dependency:
 - As far as I can tell, we could configure the local Tor instance entirely using configuration files. The wallet would just launch an instance, watch the PID, and kill / restart it as necessary.
 - Since we would be consuming resources in the Tor network, we can be good citizens by given resources back by running Tor nodes ourselves. If we do this, to fully offset our usage of the network, we should contribute 6x the bandwidth we consume, since our bandwidth will be going over a 6 hop circuit.
 
+#### I2P
+
+I2P is similar to Tor. Bob would give Alice a I2P eepsite address (something like rjxwbsw4zjhv4zsplma6jmf5nr24e4ymvvbycd3swgiinbvg7oga.b32.i2p), after which we proceed much like we would with Tor. Advantages and disadvantages are also similar.
+
+#### ZeroTier
+
+ZeroTier is a zero-configuration virtual networking layer. Data streams are encrypted, but network locations are not obfuscated. ZeroTier addresses are 40 bits, and look something like `89e92ceee5`. Since 40 bits can be brute forced by a well funded attacker, it seems prudent to avoid relying on it as the sole means to authenticate and encrypt a connection.
+
+Bob gives alice pubkey hash, plus a ZeroTier address, something like `fc4d6beb5513ebb8520948969ecbeb9585083307c1bc0f87f7665515045cf3bf@89e92ceee5`. Alice's node connects to the ZeroTier "planet", which is a distributed group of servers run by ZeroTier. Alice will then communicate with Bob via proxy, through the planet, or via direct connection if one can be negotiated.
+
+The connection can then be authenticated and encrypted using the pubkey hash.
+
+Advantages:
+
+- Handles NAT traversal, so no firewall configuration is necessary
+- A new address can be generated for every incoming payment
+
+Disadvantages:
+
+- Free version limited to 100 devices. The next tier up, which allows unlimited devices, is $29.00 per month. 
+- Relies on ZeroTier's planet infrastructure. We could run our own planet, to reduce our dependency on ZeroTier, but that would still be infrastructure we would need to run.
 
 #### Custom Distributed Hash Table
 
