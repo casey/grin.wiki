@@ -2,16 +2,18 @@ MimbleWimble transactions are constructed interactively.
 
 Thus, a payee must supply enough information for the payer's wallet to connect to the payee's.
 
-This pieces of information, whatever form they take in Grin, although different in detail from traditional cryptocurrency addresses, are similar enough in function that they should probably be referred to as "Grin addresses".
+These pieces of information, whatever form they take in Grin, although different in detail from traditional cryptocurrency addresses are similar enough in function that they could be referred to as "Grin addresses".
 
-Currently, a payee supplies their IP address and port, and the payer's wallet connects to that address and initiate the transaction. This is vulnerable to man-in-the-middle attacks, so a another scheme will be needed for long-term use.
+Currently, a payee supplies their IP address and port, and the payer's wallet connects to that address and initiates the transaction. This is vulnerable to man-in-the-middle attacks, so a another scheme will be needed for long-term use.
 
-#### ❧ IP Address, Port, and Pubkey Hash
+I have not included port numbers, which may be necessary if the payee is using a port other than the default.
 
-Bob gives Alice his wallet's IP address, port, and his pubkey hash. Alice connects to his wallet using the IP address and port, and authenticates and encrypts the connection using the pubkey hash.
 
-The actual string that Bob sends Alice might look like:
-`PUBKEY_HASH@IP_ADDRESS:PORT`
+#### ❧ Pubkey Hash and IP Address
+
+`PUBKEY_HASH@IP_ADDRESS`
+
+Bob gives Alice his wallet's pubkey hash and IP address. Alice connects to his wallet using the IP address, and authenticates and encrypts the connection using the pubkey hash.
 
 ##### Advantages:
 - Simple
@@ -21,12 +23,11 @@ The actual string that Bob sends Alice might look like:
 - IP addresses may be dynamic, so payee strings may not be valid indefinitely
 
 
-#### ❧ Domain, Port, and Pubkey Hash
+#### ❧ Pubkey Hash and Domain
 
-Bob gives Alice his wallet's domain name, port, and pubkey hash. Alice queries the DNS for Bob's wallet's IP address, initiates the connection, and authenticates the connection using the pubkey hash.
+`PUBKEY_HASH@DOMAIN`
 
-The actual string that Bob sends Alice might look like:
-`PUBKEY_HASH@DOMAIN:PORT`
+Bob gives Alice his wallet's pubkey hash and domain name. Alice queries the DNS for Bob's wallet's IP address, initiates the connection, and authenticates the connection using the pubkey hash.
 
 ##### Advantages:
 - Simple
@@ -37,6 +38,8 @@ The actual string that Bob sends Alice might look like:
 
 
 #### ❧ Domain and TLS
+
+`DOMAIN`
 
 Bob gives Alice a domain name only. Alice queries the DNS for Bob's IP address, initiates the connection, and authenticates the connection using TLS.
 
@@ -53,11 +56,13 @@ Bob gives Alice a domain name only. Alice queries the DNS for Bob's IP address, 
 
 #### ❧ Tor hidden services
 
-Bob gives Alice a Tor hidden service address (something like af94md0r0p49rr0a.onion). Alice looks up the hidden services onion service descriptor in onion service directory, a distributed hash table. The descriptor enables Alice to establish a circuit to Bob's node. The connection is authenticated as a Tor hidden service address is a pubkey hash. (Although it is currently an insecure one, see notes below.)
+`4acth47i6kxnvkewtm6q7ib2s3ufpo5sqbsnzjpbi7utijcltosqemad`
+
+Bob gives Alice a Tor hidden service address. Alice looks up the hidden service's onion service descriptor in the onion service directory, a distributed hash table. The descriptor enables Alice to establish a circuit to Bob's node. The connection is authenticated as a Tor hidden service address is a pubkey hash.
 
 ##### Advantages:
 - Bob and Alice can transact without knowing each other's network location, which increases privacy as well as reduces exploitable attack surface
-- Handles NAT traversal, so no firewall configuration is necessary
+- Handles NAT traversal, so no firewall configuration would be necessary
 - A new address can be generated for every incoming payment
 - Less "fork surface". Entire cryptocurrencies exist that are just "cryptocurrency X + Tor". Integrating Tor would thus seem to be a nice marketing point, and would prevent such a fork from diluting mindshare
 
@@ -78,14 +83,18 @@ Notes on Tor as a dependency:
 
 #### ❧ I2P
 
-I2P is similar to Tor. Bob would give Alice a I2P eepsite address (something like rjxwbsw4zjhv4zsplma6jmf5nr24e4ymvvbycd3swgiinbvg7oga.b32.i2p), after which we proceed much like we would with Tor. Advantages and disadvantages are also similar.
+`rjxwbsw4zjhv4zsplma6jmf5nr24e4ymvvbycd3swgiinbvg7oga`
+
+I2P is similar to Tor. Bob would give Alice a I2P eepsite address, after which we proceed similarly to Tor. Advantages and disadvantages are also similar.
 
 
 #### ❧ ZeroTier
 
+`fc4d6beb5513ebb8520948969ecbeb9585083307c1bc0f87f7665515045cf3bf@89e92ceee5`
+
 ZeroTier is a zero-configuration virtual networking layer. Data streams are encrypted, but network locations are not obfuscated. ZeroTier addresses are 40 bits, and look something like `89e92ceee5`. Since 40 bits can be brute forced by a well funded attacker, it seems prudent to avoid relying on it as the sole means to authenticate and encrypt a connection.
 
-Bob gives alice pubkey hash, plus a ZeroTier address, something like `fc4d6beb5513ebb8520948969ecbeb9585083307c1bc0f87f7665515045cf3bf@89e92ceee5`. Alice's node connects to the ZeroTier "planet", which is a distributed group of servers run by ZeroTier. Alice will then communicate with Bob via proxy, through the planet, or via direct connection if one can be negotiated.
+Bob gives alice pubkey hash, plus a ZeroTier address. Alice's node connects to the ZeroTier "planet", which is a distributed group of servers run by ZeroTier. Alice will then communicate with Bob via proxy, through the planet, or via direct connection if one can be negotiated.
 
 The connection can then be authenticated and encrypted using the pubkey hash.
 
@@ -102,9 +111,11 @@ The connection can then be authenticated and encrypted using the pubkey hash.
 
 #### ❧ Custom Distributed Hash Table
 
+`grin1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4`
+
 Grin could create a Grin-specific distributed hash table that all nodes would participate in.
 
-Bob gives Alice a pubkey hash. Alice looks up Bob's IP address and port in the DHT and initiates the connection,  authenticated with the supplied pubkey hash.
+Bob gives Alice a pubkey hash. Alice looks up Bob's IP address in the DHT and initiates the connection, authenticating it with the supplied pubkey hash.
 
 ##### Advantages:
 - Avoids external dependencies
