@@ -10,7 +10,7 @@ Currently, a payee supplies their IP address and port, and the payer's wallet co
 - Wallets must have open ports
 
 
-#### IP Address, Port, and Pubkey Hash
+#### ❧ IP Address, Port, and Pubkey Hash
 
 Bob gives Alice his wallet's IP address, port, and his pubkey hash. Alice connects to his wallet using the IP address and port, and authenticates and encrypts the connection using the pubkey hash.
 
@@ -25,7 +25,7 @@ Disadvantages:
 - IP addresses may be dynamic, so payee strings may not be valid indefinitely
 
 
-#### Domain, Port, and Pubkey Hash
+#### ❧ Domain, Port, and Pubkey Hash
 
 Bob gives Alice his wallet's domain name, port, and pubkey hash. Alice queries the DNS for Bob's wallet's IP address, initiates the connection, and authenticates the connection using the pubkey hash.
 
@@ -40,7 +40,7 @@ Disadvantages:
 - Domain name registration often requires users to supply personally identifiable information
 
 
-#### Domain and TLS
+#### ❧ Domain and TLS
 
 Bob gives Alice a domain name only. Alice queries the DNS for Bob's IP address, initiates the connection, and authenticates the connection using TLS.
 
@@ -55,7 +55,7 @@ Disadvantages:
 - Obtaining an certificate from a certificate authority can involve additional costs and more involved configuration
 
 
-#### Tor hidden services
+#### ❧ Tor hidden services
 
 Bob gives Alice a Tor hidden service address (something like af94md0r0p49rr0a.onion). Alice looks up the hidden services onion service descriptor in onion service directory, a distributed hash table. The descriptor enables Alice to establish a circuit to Bob's node. The connection is authenticated as a Tor hidden service address is a pubkey hash. (Although it is currently an insecure one, see notes below.)
 
@@ -79,11 +79,13 @@ Notes on Tor as a dependency:
 - As far as I can tell, we could configure the local Tor instance entirely using configuration files. The wallet would just launch an instance, watch the PID, and kill / restart it as necessary.
 - Since we would be consuming resources in the Tor network, we can be good citizens by given resources back by running Tor nodes ourselves. If we do this, to fully offset our usage of the network, we should contribute 6x the bandwidth we consume, since our bandwidth will be going over a 6 hop circuit.
 
-#### I2P
+
+#### ❧ I2P
 
 I2P is similar to Tor. Bob would give Alice a I2P eepsite address (something like rjxwbsw4zjhv4zsplma6jmf5nr24e4ymvvbycd3swgiinbvg7oga.b32.i2p), after which we proceed much like we would with Tor. Advantages and disadvantages are also similar.
 
-#### ZeroTier
+
+#### ❧ ZeroTier
 
 ZeroTier is a zero-configuration virtual networking layer. Data streams are encrypted, but network locations are not obfuscated. ZeroTier addresses are 40 bits, and look something like `89e92ceee5`. Since 40 bits can be brute forced by a well funded attacker, it seems prudent to avoid relying on it as the sole means to authenticate and encrypt a connection.
 
@@ -101,7 +103,8 @@ Disadvantages:
 - Free version limited to 100 devices. The next tier up, which allows unlimited devices, is $29.00 per month. 
 - Relies on ZeroTier's planet infrastructure. We could run our own planet, to reduce our dependency on ZeroTier, but that would still be infrastructure we would need to run.
 
-#### Custom Distributed Hash Table
+
+#### ❧ Custom Distributed Hash Table
 
 Grin could create a Grin-specific distributed hash table that all nodes would participate in.
 
